@@ -15,10 +15,13 @@ Code is available at: https://github.com/stefania-santimbrean/s4hc-ext-cap-app
 ### 1. Generate a new extension application named cap-adman using Cloud Application Programming Model.
 
 a. Open a Terminal in a directory where you want the project to be stored and run the following command: cds init cap-adman
- 
+
+![image](https://user-images.githubusercontent.com/74544010/107621250-9fe14b80-6c5e-11eb-8ed7-3f4cb38a5b43.png)
+
 b. Open project with Visual Studio Code. This is the folder structure. For this exercise we do not need the db folder so you can delete it. In the srv folder we will develop the backend application and in the app folder there will be the frontend application.
  
 c. Go to SAP API Business Hub and in the right upper corner press on Log on.
+
 d. Look for S/4 HANA Cloud Business Partner (A2X) OData API. Click on Details and then on Download API Specification and choose EDMX.
  
 e. Copy and paste the .edmx file in the project folder /cap-adman.
@@ -53,25 +56,34 @@ BusinessPartner;LastName;FirstName
 30413011;Thomson;Georg
 ```
 
-i. Open a Terminal and run the following command: cds watch
+i. Open a Terminal and run the following command: `cds watch`
  
 Go to http:localhost:4004/ and you should see this:
- 
+
+![image](https://user-images.githubusercontent.com/74544010/107621388-d7e88e80-6c5e-11eb-8e32-bd6deeeec75d.png)
+
 Navigate to http://localhost:4004/address-manager/BusinessPartners
- 
+
+![image](https://user-images.githubusercontent.com/74544010/107621489-01a1b580-6c5f-11eb-90d2-80d85d5629b5.png)
+
 By default, the CDS service is and OData V4 service.
 
 ## Step 2: Use commit https://github.com/stefania-santimbrean/s4hc-ext-cap-app/tree/6c093097c0ad6c9364bf4ed0afa7458bb6dadc8c
 
 ### 2. Call SAP API Business Hub sandbox OData service using the APIKey.
 
-a. Open a Terminal and run: npm install
+a. Open a Terminal and run: `npm install`
 
-b. Open the package.json file and in the cds.require.API_BUSINESS_PARTNER object after “model” put a comma and add the following:
+b. Open the `package.json` file and in the cds.require.API_BUSINESS_PARTNER object after “model” put a comma and add the following:
+```
 "credentials": {
           "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/"
 }
+```
+
 It should look like this:
+
+![image](https://user-images.githubusercontent.com/74544010/107621575-239b3800-6c5f-11eb-8bd4-d5d6d8c1ba90.png)
  
 c. In the srv folder create a file named address-manager-service.js. It must have the exact same name as the sibling .cds service file. In that file paste the following code:
 
